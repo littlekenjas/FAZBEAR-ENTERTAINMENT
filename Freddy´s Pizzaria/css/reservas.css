@@ -1,0 +1,91 @@
+/* --- CONFIGURAÇÃO BASE --- */
+body {
+    background-color: #000000;
+    color: white;
+    font-family: 'VT323', monospace;
+    
+    /* Mudança importante aqui: */
+    display: flex;
+    flex-direction: column; /* Garante que os itens empilhem certo */
+    justify-content: center; 
+    align-items: center;
+    
+    min-height: 100vh; 
+    margin: 0;
+    padding: 40px 20px; /* Aumentei o respiro no topo e base */
+    box-sizing: border-box;
+}
+
+/* O Container precisa de um ajuste para não grudar no topo */
+.container-simples {
+    text-align: center;
+    width: 100%;
+    max-width: 500px;
+    margin: auto; /* Ajuda a centralizar no espaço disponível */
+}
+
+/* Ajuste do GIF do Helpy */
+/* Dica: se o nome da classe for exatamente 'Transferir.gif' no HTML, mantenha o \. */
+.transferir\.jpg img, .helpy-img {
+    width: 160px; /* Reduzi um pouco para caber melhor em telas mini */
+    height: auto;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    display: inline-block;
+}
+
+/* --- TEXTOS --- */
+h1 {
+    font-size: 2.2rem; /* Tamanho fixo mais seguro para mobile */
+    color: #ffcc00; 
+    margin-bottom: 15px;
+    line-height: 1.2;
+}
+
+p {
+    font-size: 1.2rem;
+    color: #cccccc;
+    padding: 0 10px;
+}
+
+/* --- ELEMENTOS DE AVISO --- */
+.caixa-aviso {
+    margin: 25px auto;
+    padding: 20px;
+    border: 2px dashed #ffcc00;
+    width: 100%; /* Ocupa o máximo do container pai */
+    background: rgba(20, 20, 20, 0.8);
+}
+
+.botao-voltar {
+    display: inline-block;
+    padding: 15px 30px;
+    background-color: #00ff41;
+    color: black;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.1rem;
+    transition: 0.3s;
+    border-radius: 5px; /* Deixa o toque mais amigável */
+}
+
+/* --- RESPONSIVIDADE FINAL --- */
+@media (max-width: 480px) {
+    body {
+        justify-content: flex-start; /* No celular, começa do topo para não cortar */
+    }
+
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    .caixa-aviso {
+        width: 100%;
+        font-size: 1rem;
+    }
+    
+    .botao-voltar {
+        width: 100%; 
+        box-sizing: border-box;
+    }
+}

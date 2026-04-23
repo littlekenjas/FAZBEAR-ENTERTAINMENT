@@ -1,0 +1,109 @@
+:root {
+    --freddy: #4d2600;
+    --chica: #ffcc00;
+    --bonnie: #4a1a63;
+    --foxy: #8b0000;
+    --neon-green: #00ff41;
+}
+
+body {
+    background: #050505;
+    color: #fff;
+    font-family: 'VT323', monospace;
+    margin: 0;
+    padding-bottom: 50px;
+    overflow-x: hidden;
+}
+
+/* Header Estilo Terminal */
+.main-header {
+    background: #000;
+    border-bottom: 2px solid var(--neon-green);
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.btn-voltar {
+    color: var(--neon-green);
+    text-decoration: none;
+    border: 1px solid var(--neon-green);
+    padding: 5px 15px;
+    position: absolute;
+    top: 20px;
+    left: 20px;
+}
+
+/* Grid Principal */
+.grid-festas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+    padding: 40px 5%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Cards Temáticos */
+.party-box {
+    background: #111;
+    border: 3px solid #333;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: 0.4s;
+    display: flex;
+    flex-direction: column;
+}
+
+.party-box:hover {
+    transform: translateY(-10px);
+}
+
+.content { padding: 25px; flex-grow: 1; display: flex; flex-direction: column; }
+
+.features { list-style: none; padding: 0; margin: 20px 0; flex-grow: 1; }
+.features li { margin-bottom: 8px; font-size: 1.2rem; border-bottom: 1px solid #222; }
+
+.price-tag { font-size: 2rem; color: var(--neon-green); margin-bottom: 15px; text-align: center; }
+
+/* Botões Customizados */
+.btn-reserva {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* --- CORES POR PERSONAGEM --- */
+.freddy-theme { border-color: var(--freddy); }
+.freddy-theme .btn-reserva { background: var(--freddy); color: white; }
+
+.chica-theme { border-color: var(--chica); }
+.chica-theme h2 { color: var(--chica); }
+.chica-theme .btn-reserva { background: var(--chica); color: black; }
+
+.bonnie-theme { border-color: var(--bonnie); }
+.bonnie-theme .btn-reserva { background: var(--bonnie); color: white; }
+
+.foxy-theme { border-color: var(--foxy); }
+.foxy-theme .btn-reserva { background: var(--foxy); color: white; }
+
+/* Rodapé de Segurança */
+.safety-footer {
+    background: #200;
+    color: #f00;
+    padding: 20px;
+    text-align: center;
+    font-size: 0.8rem;
+    border-top: 3px dashed #f00;
+    margin-top: 50px;
+}
+
+/* --- RESPONSIVIDADE --- */
+@media (max-width: 768px) {
+    .main-header { padding: 80px 20px 40px; }
+    .grid-festas { grid-template-columns: 1fr; } /* Uma festa por linha no celular */
+    .btn-voltar { left: 50%; transform: translateX(-50%); width: 80%; text-align: center; }
+}

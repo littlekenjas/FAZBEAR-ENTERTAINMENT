@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fazbear Entertainment - Employee Login</title>
+    <link rel="stylesheet" href="/css/loginpage-Style.css">
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="overlay"></div>
+    
+    <div class="login-container">
+        <header class="login-header">
+            <div class="warning-icon">!</div>
+            <h1>SISTEMA DE ACESSO RESTRITO</h1>
+            <p>FAZBEAR ENTERTAINMENT INC. - V.1.9.8.7</p>
+        </header>
+
+        <form class="login-form" action="arquivos.html">
+    <div class="input-group">
+        <label for="user">ID DO FUNCIONÁRIO (Ex: user@fazbear):</label>
+        
+        <input 
+            type="text" 
+            id="user" 
+            name="user"
+            placeholder="digite@seu_id" 
+            pattern=".*@.*" 
+            title="O ID deve conter um caractere @" 
+            required
+        >
+    </div>
+
+    <div class="input-group">
+        <label for="pass">CÓDIGO DE ACESSO:</label>
+        <input type="password" id="pass" placeholder="********" required>
+    </div>
+
+    <button type="submit" class="login-btn">INICIAR SESSÃO</button>
+
+        <footer class="login-footer">
+            <p>AVISO: O uso não autorizado deste terminal resultará em rescisão imediata (e possível investigação criminal).</p>
+            <a href="../index.html" class="back-link">← Voltar para o Site</a>
+        </footer>
+    </div>
+
+</body>
+</html>

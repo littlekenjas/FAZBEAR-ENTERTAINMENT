@@ -1,0 +1,236 @@
+/* --- CONFIGURAÇÕES GERAIS E VARIÁVEIS --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-red: #8b0000;
+    --gold: #ffcc00;
+    --dark-bg: #121212;
+    --text-light: #f4f4f4;
+    --neon-blue: #00f2ff;
+}
+
+body {
+    background-color: var(--dark-bg);
+    color: var(--text-light);
+    font-family: 'Roboto', sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* --- NAVBAR E LOGO --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 5%;
+    background: #000;
+    border-bottom: 4px solid var(--primary-red);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo-img {
+    height: 70px;
+    width: auto;
+    filter: drop-shadow(0 0 5px var(--gold));
+}
+
+.logo-text {
+    font-family: 'Permanent Marker', cursive;
+    font-size: 1.4rem;
+    color: var(--gold);
+    line-height: 1.1;
+}
+
+.logo-text span {
+    font-family: 'VT323', monospace;
+    font-size: 0.9rem;
+    display: block;
+    color: #fff;
+    letter-spacing: 2px;
+}
+
+/* Links da Navegação */
+.navbar ul {
+    display: flex;
+    list-style: none;
+    align-items: center;
+}
+
+.navbar ul li a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: 0.3s;
+    font-size: 0.9rem;
+}
+
+.navbar ul li a:hover {
+    color: var(--gold);
+    text-shadow: 0 0 10px var(--gold);
+}
+
+.login-link {
+    color: var(--neon-blue) !important;
+    font-family: 'VT323', monospace;
+    font-size: 1.1rem;
+    border: 1px solid transparent;
+    padding: 5px 10px;
+}
+
+/* --- HERO SECTION --- */
+.hero {
+    height: 80vh;
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                url('../imagens/fotodapizzaria.jpg') no-repeat center center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 20px;
+}
+
+.hero-content h1 {
+    font-size: clamp(2rem, 8vw, 3.5rem); /* Tamanho automático baseado na tela */
+    font-family: 'Permanent Marker', cursive;
+    color: var(--gold);
+    margin-bottom: 20px;
+    text-shadow: 3px 3px #000;
+}
+
+.btn-main {
+    display: inline-block;
+    padding: 15px 40px;
+    background-color: var(--primary-red);
+    color: white;
+    border: 3px solid var(--gold);
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-main:hover {
+    transform: scale(1.05);
+    background-color: var(--gold);
+    color: #000;
+}
+
+/* --- CARDÁPIO (GRID) --- */
+.menu-section {
+    padding: 60px 5%;
+    text-align: center;
+}
+
+.grid-menu {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.card {
+    background: #1e1e1e;
+    padding: 20px;
+    border: 2px solid #ffee00;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.card-img {
+    height: 200px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 5px;
+    border: 2px solid 
+    
+    
+    #333;
+    margin-bottom: 15px;
+}
+
+.pizza-freddy { background-image: url('../imagens/pizzadofreddy.png'); }
+.pizza-chica { background-image: url('../imagens/combochica.png'); }
+.foxy-hook { background-image: url('../imagens/tirasdefrangofoxy.png'); }
+
+.price {
+    display: block;
+    margin-top: 15px;
+    font-size: 1.4rem;
+    color: var(--gold);
+    font-weight: bold;
+}
+
+/* --- BANNER SEGURANÇA E FOOTER --- */
+.security-banner {
+    background: #440000;
+    padding: 40px 20px;
+    text-align: center;
+    border-top: 5px dashed var(--gold);
+    border-bottom: 5px dashed var(--gold);
+}
+
+.checkerboard {
+    height: 40px;
+    background-image: 
+        linear-gradient(45deg, #fff 25%, transparent 25%), 
+        linear-gradient(-45deg, #fff 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #fff 75%),
+        linear-gradient(-45deg, transparent 75%, #fff 75%);
+    background-size: 40px 40px;
+    background-color: #000;
+}
+
+/* --- RESPONSIVIDADE (O QUE CONSERTA O CELULAR) --- */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column; /* Empilha logo e menu */
+        padding: 20px 0;
+    }
+
+    .logo-container {
+        margin-bottom: 15px;
+    }
+
+    .navbar ul {
+        flex-wrap: wrap; /* Permite que os links quebrem linha se não couberem */
+        justify-content: center;
+        padding: 0 10px;
+    }
+
+    .navbar ul li a {
+        margin: 5px 10px;
+        font-size: 0.8rem;
+    }
+
+    .hero {
+        height: 60vh;
+    }
+
+    .hero-content h1 {
+        font-size: 1.8rem;
+    }
+
+    .grid-menu {
+        grid-template-columns: 1fr; /* Uma pizza por linha no celular */
+        padding: 0 10px;
+    }
+
+    .security-banner h2 {
+        font-size: 1.5rem;
+    }
+}

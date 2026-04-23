@@ -1,0 +1,149 @@
+/* --- VARIÁVEIS E BASE --- */
+:root {
+    --monitor-green: #00ff41;
+    --dark-bg: #0a0a0a;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--dark-bg);
+    color: var(--monitor-green);
+    font-family: 'VT323', monospace;
+    min-height: 100vh; /* Mudado de height para min-height para não cortar no celular */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden; /* Permite scroll vertical se o teclado abrir, mas evita o horizontal */
+    padding: 20px; /* Garante que o container não cole na borda da tela */
+}
+
+/* Efeito de Scanlines (linhas de TV antiga) */
+.overlay {
+    position: fixed; /* Mudei para fixed para cobrir a tela toda mesmo com scroll */
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), 
+                linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    background-size: 100% 3px, 3px 100%;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 450px;
+    padding: 40px;
+    border: 2px solid var(--monitor-green);
+    box-shadow: 0 0 20px rgba(0, 255, 65, 0.2);
+    background: rgba(0, 0, 0, 0.9);
+    position: relative;
+    z-index: 5;
+}
+
+/* --- HEADER E ANIMAÇÕES --- */
+.login-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.warning-icon {
+    font-size: 3rem;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+h1 { font-size: 1.8rem; margin-top: 10px; }
+
+/* --- CAMPOS DE ENTRADA --- */
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 1.2rem;
+}
+
+input {
+    width: 100%;
+    background: transparent;
+    border: 1px solid var(--monitor-green);
+    padding: 12px; /* Aumentado levemente para facilitar o toque no celular */
+    color: var(--monitor-green);
+    font-family: 'VT323', monospace;
+    font-size: 1.2rem;
+    outline: none;
+}
+
+input::placeholder {
+    color: rgba(0, 255, 65, 0.3);
+}
+
+/* --- BOTÕES E LINKS --- */
+.login-btn {
+    width: 100%;
+    padding: 15px;
+    background: var(--monitor-green);
+    color: black;
+    border: none;
+    font-family: 'VT323', monospace;
+    font-size: 1.5rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-btn:hover {
+    background: white;
+    box-shadow: 0 0 15px white;
+}
+
+.login-footer {
+    margin-top: 30px;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+.back-link {
+    display: block;
+    margin-top: 20px;
+    color: var(--monitor-green);
+    text-decoration: none;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+/* --- RESPONSIVIDADE (MOBILE) --- */
+@media (max-width: 480px) {
+    .login-container {
+        padding: 25px 20px; /* Reduz o preenchimento interno para sobrar espaço */
+        border-width: 1px; /* Deixa a borda mais fina para telas pequenas */
+    }
+
+    h1 {
+        font-size: 1.4rem;
+    }
+
+    .warning-icon {
+        font-size: 2.2rem;
+    }
+
+    .login-btn {
+        font-size: 1.2rem;
+        padding: 12px;
+    }
+
+    input {
+        font-size: 1rem; /* Evita que o navegador dê zoom excessivo */
+    }
+}
